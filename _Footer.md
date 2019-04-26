@@ -1,0 +1,1 @@
+More help can be found via chat in C256 Foenix Dev Discord, or by posting on [the forums](https://forum.c256foenix.com/). This wiki is not a complete reference. Thank you for reading! You're the best. :slightly_smiling_face: 
