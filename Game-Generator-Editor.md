@@ -32,8 +32,8 @@ The first parameter is a filename that the assembler will locate in the file sys
 The second parameter is a label for the asset.
 
 **Generated code**:
-`LOGO
-.binary "foenix-96x96.bin"`
+> `LOGO`
+> `.binary "foenix-96x96.bin"`
 
 # COPY Usage
 **Example**: COPY LOGO $B0:0000 $7800
