@@ -34,7 +34,8 @@ The second parameter is a label for the asset.
 **Generated code**:
 ```assembly
 LOGO
-.binary "foenix-96x96.bin```
+.binary "foenix-96x96.bin"
+```
 
 # COPY Usage
 **Example**: COPY LOGO $B0:0000 $7800
@@ -45,26 +46,28 @@ The thir parameter is the size of the array, maximum $40:0000 (the video RAM max
 If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
 
 **Generated Code**:
-                `; Write the source and destination addresses`
-                `LDA #`LOGO`
-                `STA @l SDMA_SRC_ADDY_H`
-                `LDA #`$B0_0000-$B0_0000   ; offset by $B0 for video RAM`
-                `STA @l VDMA_DST_ADDY_H`
-                `LDA #`800`
-                `STA @l SDMA_SIZE_H`
-                `STA @l VDMA_SIZE_H`
-                `setal`
-                `LDA #<>LOGO`
-                `STA @l SDMA_SRC_ADDY_L`
-                `LDA #<>$B0_0000-$B0_0000   ; offset by $B0 for video RAM`
-                `STA @l VDMA_DST_ADDY_L`
-                `LDA #<>800`
-                `STA @l SDMA_SIZE_L`
-                `STA @l VDMA_SIZE_L`
-                `setas`
+```assembly
+; Write the source and destination addresses
+LDA #`LOGO
+STA @l SDMA_SRC_ADDY_H
+LDA #`$B0_0000-$B0_0000   ; offset by $B0 for video RAM
+STA @l VDMA_DST_ADDY_H
+LDA #`800
+STA @l SDMA_SIZE_H
+STA @l VDMA_SIZE_H
+setal
+LDA #<>LOGO
+STA @l SDMA_SRC_ADDY_L
+LDA #<>$B0_0000-$B0_0000   ; offset by $B0 for video RAM
+STA @l VDMA_DST_ADDY_L
+LDA #<>800
+STA @l SDMA_SIZE_L
+STA @l VDMA_SIZE_L
+setas
 
-                `; Write size of transfer to local register`
-                `JSL COPY_TO_VRAM`
+; Write size of transfer to local register
+JSL COPY_TO_VRAM
+```
 
 
 
