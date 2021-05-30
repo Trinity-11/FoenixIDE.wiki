@@ -111,6 +111,8 @@ JSL FILL_VRAM
 This simply set the VGM player initialized to play a VGM song.
 * The first parameter is the address of the SONG.  This uses the vgm_player.asm code.
 
+**NOTE**: The VGM player sets and uses Timer0 interrupts, to play song data at the correct rate.  So, you need to enable Timer0 and add VGM_PLAY in the Timer0 handler.
+
 **Generated Code**:
 ```assembly
 JSL VGM_INIT_TIMERS
