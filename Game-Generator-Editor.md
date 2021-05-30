@@ -44,8 +44,9 @@ LOGO
 
 * The first parameter is a source address, provided as an asset label or an hex value
 * The second parameter is a destination address, provided as an asset label or an hex value
-* The thir parameter is the size of the array, maximum 0:0000 (the video RAM maximum)
-* If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
+* The third parameter is the size of the array, maximum 0:0000 (the video RAM maximum)
+
+**NOTE**: If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
 
 **Generated Code**:
 ```assembly
