@@ -7,7 +7,7 @@ Install the application on your computer.  An icon will be created on your deskt
 The IDE is intended to ease the development of application for the C256 Foenix.  It includes an emulator that you can use to help debugging application.  The emulator is not 100% identical to the machine: if you find a bug in the emulator, please let us know by raising a defect.  
 
 The IDE includes the ability to create projects.  The projects include all the assets and code that you add to a running instance of the IDE.
-The IDE includes a [Code Generator][Code Generator Editor], which lays the foundation of a simple assembly project that you can use to start producing games.  
+The IDE includes a [Game Generator][Game-Generator-Editor], which lays the foundation of a simple assembly project that you can use to start producing games.  
 
 
 
