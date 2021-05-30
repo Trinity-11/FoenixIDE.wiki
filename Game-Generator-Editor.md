@@ -52,7 +52,7 @@ LDA #`LOGO
 STA @l SDMA_SRC_ADDY_H
 LDA #`$B0_0000-$B0_0000   ; offset by $B0 for video RAM
 STA @l VDMA_DST_ADDY_H
-LDA #`800
+LDA #`$7800
 STA @l SDMA_SIZE_H
 STA @l VDMA_SIZE_H
 setal
@@ -60,7 +60,7 @@ LDA #<>LOGO
 STA @l SDMA_SRC_ADDY_L
 LDA #<>$B0_0000-$B0_0000   ; offset by $B0 for video RAM
 STA @l VDMA_DST_ADDY_L
-LDA #<>800
+LDA #<>$7800
 STA @l SDMA_SIZE_L
 STA @l VDMA_SIZE_L
 setas
