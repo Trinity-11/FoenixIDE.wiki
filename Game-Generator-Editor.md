@@ -105,6 +105,23 @@ setas
 JSL FILL_VRAM
 ```
 
+# VGM_INIT Usage
+**Example**: VGM_INIT SONG
 
+This simply set the VGM player initialized to play a VGM song.
+* The first parameter is the address of the SONG.  This uses the vgm_player.asm code.
 
+**Generated Code**:
+```assembly
+JSL VGM_INIT_TIMERS
+; load the game over music
+LDA #`SONG
+STA CURRENT_POSITION + 2
+STA SONG_START + 2
+setal
+LDA #<>SONG
+STA SONG_START
+setas
+JSL VGM_SET_SONG_POINTERS
+```
 
