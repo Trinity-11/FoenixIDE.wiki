@@ -1,0 +1,70 @@
+The Game Generator allows developers to write simple code in a text editor.  The intent of the generator is to provide a decent assembly starter project.
+Once the assets are added and the registers for bitmaps, sprites and tilemaps are set, the assembly code can be refined to delivered the best results.
+
+There is a limited set of functions implemented:
+* ASSET: includes a binary asset
+* COPY: copy byte arrays. Based on source and destination, the generator picks correct DMA functions
+* ASSIGNMENT: any kernel variable can be assigned a value
+* LABEL: define a label, useful for GOTO
+* GOTO: jump to a label
+* FILL: fill a byte array with a given byte
+* VGM_INIT: initialize the VGM player (to play VGM music files)
+* VGM_PLAY: plays one iteration of the VGM file
+* ENABLE_INTERRUPTS: enable interrupts based on the checked IRQs
+* // sprites
+* ENABLE_SPRITE: enable one of the 63 sprites
+* DISABLE_SPRITE: disable one of the 63 sprites
+* SET_SPRITE_POS: set the position of one the 63 sprites
+* // bitmaps
+* ENABLE_BITMAP: enabled one of the two bitmap layers
+* DISABLE_BITMAP: disable one of the two bitmap layers
+* // tilemaps
+* ENABLE_TILEMAP: enable one of the 4 tilemaps
+* DISABLE_TILEMAP: disable one of the 4 tilemaps
+* SET_TILEMAP_POS: set the position of one of the 4 tilemaps
+* IF: not yet implemented
+* VAR: not yet implemented
+
+# ASSET Usage
+**Example**: ASSET "foenix-96x96.bin" LOGO
+
+The first parameter is a filename that the assembler will locate in the file system.
+The second parameter is a label for the asset.
+
+**Generated code**:
+`LOGO`
+`.binary "foenix-96x96.bin"`
+
+# COPY Usage
+**Example**: COPY LOGO $B0:0000 $7800
+
+The first parameter is a source address, provided as an asset label or an hex value
+The second parameter is a destination address, provided as an asset label or an hex value
+The thir parameter is the size of the array, maximum $40:0000 (the video RAM maximum)
+If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
+
+**Generated Code**:
+                `; Write the source and destination addresses`
+                `LDA #`LOGO`
+                `STA @l SDMA_SRC_ADDY_H`
+                `LDA #`$B0_0000-$B0_0000   ; offset by $B0 for video RAM`
+                `STA @l VDMA_DST_ADDY_H`
+                `LDA #`800`
+                `STA @l SDMA_SIZE_H`
+                `STA @l VDMA_SIZE_H`
+                `setal`
+                `LDA #<>LOGO`
+                `STA @l SDMA_SRC_ADDY_L`
+                `LDA #<>$B0_0000-$B0_0000   ; offset by $B0 for video RAM`
+                `STA @l VDMA_DST_ADDY_L`
+                `LDA #<>800`
+                `STA @l SDMA_SIZE_L`
+                `STA @l VDMA_SIZE_L`
+                `setas`
+
+                `; Write size of transfer to local register`
+                `JSL COPY_TO_VRAM`
+
+
+
+
