@@ -71,6 +71,34 @@ setas
 JSL COPY_TO_VRAM
 ```
 
+# FILL Usage
+**Example**: FILL $B0:0000 $1:2c00  0
+
+The first parameter is the address to start filling memory with.
+The second parameter is the number of bytes to fill.
+The third parameter is the byte to fill with.
+**NOTE**: This subroutine uses the DMA to fill the byte array.  The CPU will stop executing whiles the operation is occuring.
+
+**Generated Code**:
+```assembly
+LDA #`$B0_0000-$B0_0000   ; offset by $B0 for video RAM
+STA @l VDMA_DST_ADDY_H
+LDA #`$1_2c00
+STA @l VDMA_SIZE_H
+LDA #0
+STA VDMA_BYTE_2_WRITE
+
+setal
+LDA #<>$B0_0000-$B0_0000   ; offset by $B0 for video RAM
+STA @l VDMA_DST_ADDY_L
+LDA #<>$1_2c00
+STA @l VDMA_SIZE_L
+setas
+
+; Write size of transfer to local register
+JSL FILL_VRAM
+```
+
 
 
 
