@@ -1,6 +1,11 @@
 Welcome to the FoenixIDE wiki!
 
-Setup and Use of the Foenix IDE:
+# Setup and Use of the Foenix IDE
+To just use the FoenixIDE, download the installer from the release page: .
+Install the application on your computer.  An icon will be created on your desktop.
+
+# To Participate in the Development of the IDE
+First off, you'll need to install Microsoft Visual Studio on your computer.
 
 * Open FoenixIDE.sln in Visual Studio. (2017 or 2019 seem to work equally well.)
 * Set the startup project to FoenixIDE. Otherwise, it will launch the character editor and not the IDE.
