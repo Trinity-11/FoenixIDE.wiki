@@ -42,10 +42,10 @@ LOGO
 # COPY Usage
 **Example**: COPY LOGO $B0:0000 $7800
 
-The first parameter is a source address, provided as an asset label or an hex value
-The second parameter is a destination address, provided as an asset label or an hex value
-The thir parameter is the size of the array, maximum $40:0000 (the video RAM maximum)
-If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
+* The first parameter is a source address, provided as an asset label or an hex value
+* The second parameter is a destination address, provided as an asset label or an hex value
+* The thir parameter is the size of the array, maximum 0:0000 (the video RAM maximum)
+* If the source is system RAM and the destination address is video RAM, then the helper function COPY_TO_VRAM is used.
 
 **Generated Code**:
 ```assembly
@@ -74,9 +74,10 @@ JSL COPY_TO_VRAM
 # FILL Usage
 **Example**: FILL $B0:0000 $1:2c00  0
 
-The first parameter is the address to start filling memory with.
-The second parameter is the number of bytes to fill.
-The third parameter is the byte to fill with.
+* The first parameter is the address to start filling memory with.
+* The second parameter is the number of bytes to fill.
+* The third parameter is the byte to fill with.
+
 **NOTE**: This subroutine uses the DMA to fill the byte array.  The CPU will stop executing whiles the operation is occuring.
 
 **Generated Code**:
