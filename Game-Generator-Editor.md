@@ -27,6 +27,10 @@ There is a limited set of functions implemented:
 * IF: not yet implemented
 * VAR: not yet implemented
 
+The template code is stored in the file "GameGeneratorTemplates.txt" in your Foenix IDE Resources folder.  The template code is used to copy the code into your project assembly files "game_main.asm".  The game_main.asm includes the base C256 Foenix definition files, a few basic handlers and helper functions.  You can modify any of these files to generate a better experience for your own coding style.
+
+The assembly code generated attempts to use Foenix Kernel sub-routines as much as possible.
+
 # ASSET Usage
 **Example**: ASSET "foenix-96x96.bin" LOGO
 
