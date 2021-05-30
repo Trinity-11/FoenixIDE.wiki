@@ -1,8 +1,15 @@
-Welcome to the FoenixIDE wiki!
+Welcome to the C256 Foenix IDE wiki!
 
 # Setup and Use of the Foenix IDE
 To just use the FoenixIDE, download the installer from the release page: .
 Install the application on your computer.  An icon will be created on your desktop.
+
+The IDE is intended to ease the development of application for the C256 Foenix.  It includes an emulator that you can use to help debugging application.  The emulator is not 100% identical to the machine: if you find a bug in the emulator, please let us know by raising a defect.  
+
+The IDE includes the ability to create projects.  The projects include all the assets and code that you add to a running instance of the IDE.
+The IDE includes a [Game Generator], which lays the foundation of a simple assembly project that you can use to start producing games.  
+
+
 
 # To Participate in the Development of the IDE
 First off, you'll need to install Microsoft Visual Studio on your computer.
