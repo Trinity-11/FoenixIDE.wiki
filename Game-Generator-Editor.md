@@ -1,6 +1,8 @@
 The Game Generator allows developers to write simple code in a text editor.  The intent of the generator is to provide a decent assembly starter project.
 Once the assets are added and the registers for bitmaps, sprites and tilemaps are set, the assembly code can be refined to delivered the best results.
 
+**NOTE**: the assembly files generated are compatible with [64tass assembler](https://sourceforge.net/projects/tass64/).
+
 There is a limited set of functions implemented:
 * ASSET: includes a binary asset
 * COPY: copy byte arrays. Based on source and destination, the generator picks correct DMA functions
