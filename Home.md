@@ -1,7 +1,7 @@
 Welcome to the C256 Foenix IDE wiki!
 
 # Setup and Use of the Foenix IDE
-To just use the FoenixIDE, download the installer from the release page: https://github.com/Trinity-11/FoenixIDE/releases
+To just use the FoenixIDE, download the installer from the release page: https://github.com/Trinity-11/FoenixIDE/releases.
 Install the application on your computer.  An icon will be created on your desktop.
 
 The IDE is intended to ease the development of application for the C256 Foenix.  It includes an emulator that you can use to help debugging application.  The emulator is not 100% identical to the machine: if you find a bug in the emulator, please let us know by raising a defect.  
